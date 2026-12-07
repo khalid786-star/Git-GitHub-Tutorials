@@ -1,0 +1,9 @@
+﻿# git-merge - Command Reference
+
+## Syntax
+
+git merge branch-name git merge --abort
+
+## Examples
+
+git switch main git merge feature-login git log --oneline --graph --all git merge --abort

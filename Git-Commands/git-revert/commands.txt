@@ -1,0 +1,9 @@
+﻿# git-revert - Command Reference
+
+## Syntax
+
+git revert commit-id git revert --no-edit commit-id
+
+## Examples
+
+git log --oneline git revert abc1234 git revert --no-edit abc1234 git status

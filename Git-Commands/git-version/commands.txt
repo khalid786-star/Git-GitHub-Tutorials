@@ -1,0 +1,9 @@
+﻿# git-version - Command Reference
+
+## Syntax
+
+git --version
+
+## Examples
+
+git --version git version

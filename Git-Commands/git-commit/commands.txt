@@ -1,0 +1,9 @@
+﻿# git-commit - Command Reference
+
+## Syntax
+
+git commit -m "message" git commit git commit --amend
+
+## Examples
+
+git commit -m "Add HTML Basics" git commit -m "Learn Git Commands" git commit --amend git commit --amend -m "Update README"

@@ -1,0 +1,9 @@
+﻿# git-status - Command Reference
+
+## Syntax
+
+git status git status --short git status --branch
+
+## Examples
+
+git status git status --short git status --branch git status --porcelain git status -sb

@@ -1,0 +1,9 @@
+﻿# git-show - Command Reference
+
+## Syntax
+
+git show git show commit-id git show --stat
+
+## Examples
+
+git show git show HEAD git show HEAD~1 git show --stat git show commit-id -- README.md

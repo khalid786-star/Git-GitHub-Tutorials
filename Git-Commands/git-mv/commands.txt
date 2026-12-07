@@ -1,0 +1,9 @@
+﻿# git-mv - Command Reference
+
+## Syntax
+
+git mv old-name new-name
+
+## Examples
+
+git mv old.txt new.txt git mv index.html pages/index.html git status git commit -m "Rename file"

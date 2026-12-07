@@ -1,0 +1,9 @@
+﻿# git-log - Command Reference
+
+## Syntax
+
+git log git log --oneline git log --graph --all
+
+## Examples
+
+git log git log --oneline git log -5 git log --all --graph --decorate --oneline git log --stat

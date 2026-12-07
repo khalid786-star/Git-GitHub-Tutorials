@@ -1,0 +1,9 @@
+﻿# git-diff - Command Reference
+
+## Syntax
+
+git diff git diff --staged git diff commit1 commit2
+
+## Examples
+
+git diff git diff --staged git diff HEAD git diff --name-only git diff main feature-login

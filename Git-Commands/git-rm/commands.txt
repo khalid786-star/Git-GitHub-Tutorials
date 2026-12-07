@@ -1,0 +1,9 @@
+﻿# git-rm - Command Reference
+
+## Syntax
+
+git rm filename git rm --cached filename
+
+## Examples
+
+git rm old-file.txt git rm --cached config.txt git status git commit -m "Remove unwanted file"

@@ -1,0 +1,9 @@
+﻿# git-reset - Command Reference
+
+## Syntax
+
+git reset --soft HEAD~1 git reset --mixed HEAD~1 git reset --hard HEAD~1
+
+## Examples
+
+git reset --soft HEAD~1 git reset --mixed HEAD~1 git reset HEAD filename git status

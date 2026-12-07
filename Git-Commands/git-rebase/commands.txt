@@ -1,0 +1,9 @@
+﻿# git-rebase - Command Reference
+
+## Syntax
+
+git rebase branch-name git rebase --continue git rebase --abort
+
+## Examples
+
+git switch feature-login git rebase main git rebase --continue git rebase --abort git rebase -i HEAD~3

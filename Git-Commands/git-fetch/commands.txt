@@ -1,0 +1,9 @@
+﻿# git-fetch - Command Reference
+
+## Syntax
+
+git fetch git fetch remote-name git fetch --all
+
+## Examples
+
+git fetch origin git fetch --all git fetch --prune git log HEAD..origin/main --oneline

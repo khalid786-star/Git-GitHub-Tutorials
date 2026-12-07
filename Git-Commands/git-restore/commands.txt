@@ -1,0 +1,9 @@
+﻿# git-restore - Command Reference
+
+## Syntax
+
+git restore filename git restore --staged filename
+
+## Examples
+
+git restore index.html git restore --staged index.html git restore --source=HEAD~1 filename

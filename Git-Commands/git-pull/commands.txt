@@ -1,0 +1,9 @@
+﻿# git-pull - Command Reference
+
+## Syntax
+
+git pull git pull remote-name branch-name git pull --rebase
+
+## Examples
+
+git pull origin main git pull --rebase origin main git status git log --oneline --graph -5

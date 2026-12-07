@@ -1,0 +1,9 @@
+﻿# git-checkout - Command Reference
+
+## Syntax
+
+git checkout branch-name git checkout -b new-branch git checkout -- filename
+
+## Examples
+
+git checkout main git checkout -b feature-login git checkout -- index.html git checkout commit-id

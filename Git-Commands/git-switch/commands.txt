@@ -1,0 +1,9 @@
+﻿# git-switch - Command Reference
+
+## Syntax
+
+git switch branch-name git switch -c new-branch
+
+## Examples
+
+git switch main git switch feature-login git switch -c feature-payment git switch -

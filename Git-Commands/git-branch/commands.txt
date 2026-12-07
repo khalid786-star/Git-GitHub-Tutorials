@@ -1,0 +1,9 @@
+﻿# git-branch - Command Reference
+
+## Syntax
+
+git branch git branch branch-name git branch -d branch-name
+
+## Examples
+
+git branch git branch feature-login git branch -a git branch -r git branch -d feature-login

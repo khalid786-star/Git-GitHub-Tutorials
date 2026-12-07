@@ -1,0 +1,9 @@
+﻿# git-clone - Command Reference
+
+## Syntax
+
+git clone repository-url git clone repository-url folder-name
+
+## Examples
+
+git clone https://github.com/khalid786-star/Git-GitHub-Tutorials.git git clone repository-url MyProject git clone --depth 1 repository-url

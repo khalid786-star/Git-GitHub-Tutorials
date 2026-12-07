@@ -1,0 +1,9 @@
+﻿# git-push - Command Reference
+
+## Syntax
+
+git push git push remote-name branch-name git push -u origin branch-name
+
+## Examples
+
+git remote -v git push origin main git push -u origin feature-login git push
