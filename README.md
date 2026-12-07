@@ -43,8 +43,7 @@ Each topic contains relevant learning materials and examples. Practice the comma
 - Git
 - GitHub
 - Visual Studio Code
-- Windows PowerShell
-
+  
 ## Repository
 
 GitHub: https://github.com/khalid786-star/Git-GitHub-Tutorials
