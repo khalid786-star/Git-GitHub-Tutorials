@@ -1,1036 +1,620 @@
-**# Git Basics – Complete Tutorial**
+# Git Basics – Complete Tutorial
 
+Learn Git step by step, from beginner to advanced concepts.
 
+## Table of Contents
 
-**A beginner-to-advanced introduction to Git and its core concepts.**
+1. Introduction to Git
+2. What is Version Control?
+3. Types of Version Control
+4. Git vs GitHub
+5. Git Architecture
+6. Git Repository
+7. Working Directory
+8. Staging Area
+9. Local Repository
+10. Remote Repository
+11. Git Objects
+12. Git Workflow
+13. Three States of Git
+14. Create Your First Repository
+15. Create Your First Commit
+16. Git Configuration
+17. The .git Directory
+18. The .gitignore File
+19. Git File Tracking
+20. HEAD and References
+21. Practice Exercises
+22. Interview Questions
 
+---
 
+## 1. Introduction to Git
 
-**## Table of Contents**
+Git is a free tool used by developers to track changes in their code.
 
-**1. Introduction to Git**
+It helps developers manage projects, save versions and work together.
 
-**2. Version Control System**
+### Why do we use Git?
 
-**3. Types of Version Control**
+- Track changes in files.
+- Restore previous versions.
+- Work on different features.
+- Collaborate with other developers.
+- Maintain project history.
 
-**4. Git vs GitHub**
+### Check Git version
 
-**5. Git Architecture**
+```bash
+git --version
+```
 
-**6. Git Repository**
+Example output:
 
-**7. Working Directory**
+```text
+git version 2.x.x
+```
 
-**8. Staging Area**
+## 2. What is Version Control?
 
-**9. Local Repository**
+Version Control is a system that tracks changes made to files over time.
 
-**10. Remote Repository**
+For example, imagine you are developing a website.
 
-**11. Git Objects**
+You make these changes:
 
-**12. Git Workflow**
+```text
+Version 1 – Create homepage
+Version 2 – Add navigation bar
+Version 3 – Add login page
+Version 4 – Fix website bugs
+```
 
-**13. Three States of Git**
+Version control helps you manage and review these changes.
 
-**14. Creating Your First Git Repository**
+### Benefits
 
-**15. Creating Your First Commit**
+- Track file changes.
+- View previous versions.
+- Recover deleted or changed work.
+- Work with other developers.
 
-**16. Git Configuration**
+## 3. Types of Version Control
 
-**17. The .git Directory**
+There are three main types.
 
-**18. The .gitignore File**
+### 1. Local Version Control
 
-**19. Git File Tracking**
+Stores project versions on your own computer.
 
-**20. HEAD and References**
+### 2. Centralized Version Control
 
-**21. Practice Exercises**
+Stores project versions on one central server.
 
-**22. Interview Questions**
+Example: SVN.
 
+### 3. Distributed Version Control
 
+Each developer can have a complete copy of the repository and its history.
 
-**---**
+Example: Git.
 
+## 4. Git vs GitHub
 
+### Git
 
-**## 1. Introduction to Git**
+Git is a tool used to track changes and manage project versions.
 
+### GitHub
 
+GitHub is an online platform used to store Git repositories and collaborate with developers.
 
-**Git is a free, open-source, distributed version control system. Developers use it to track changes in source code, manage project history, and collaborate with other developers.**
+| Git                     | GitHub                         |
+| ----------------------- | ------------------------------ |
+| Version control tool    | Online hosting platform        |
+| Works locally           | Accessible online              |
+| Tracks changes          | Stores and shares repositories |
+| Manages project history | Supports collaboration         |
 
+Other Git hosting platforms include GitLab and Bitbucket.
 
+## 5. Git Architecture
 
-**### Why use Git?**
+Git mainly works with three areas.
 
-**- Track changes made to files.**
+1. Working Directory
+2. Staging Area
+3. Local Repository
 
-**- Restore previous versions of a project.**
+You can also connect your project to a Remote Repository.
 
-**- Work on multiple features using branches.**
+### Git workflow diagram
 
-**- Collaborate with other developers.**
+```text
+Working Directory
+       |
+       | git add
+       v
+Staging Area
+       |
+       | git commit
+       v
+Local Repository
+       |
+       | git push
+       v
+Remote Repository
+```
 
-**- Maintain project history.**
+## 6. Git Repository
 
+A Git Repository is a project folder managed by Git.
 
+It stores project files and their version history.
 
-**### Check Git installation**
+### Create a repository
 
-**```bash**
+```bash
+git init
+```
 
-**git --version**
+### Check repository status
 
-**```**
+```bash
+git status
+```
 
+## 7. Working Directory
 
+The Working Directory is the folder where you create and edit your project files.
 
-**## 2. Version Control System**
+Example:
 
+```text
+MyProject/
+│
+├── index.html
+├── style.css
+└── script.js
+```
 
+When you change a tracked file, Git detects the modification.
 
-**A Version Control System (VCS) is a tool that records changes to files over time.**
+### Check changes
 
+```bash
+git status
+```
 
+## 8. Staging Area
 
-**It allows developers to view previous versions, compare changes, and restore earlier work.**
+The Staging Area is where you prepare changes before creating a commit.
 
+### Add one file
 
+```bash
+git add index.html
+```
 
-**### Benefits**
+### Add all changes
 
-**- Change tracking**
+```bash
+git add .
+```
 
-**- Version history**
+### Check staged files
 
-**- Collaboration**
+```bash
+git status
+```
 
-**- Backup and recovery**
+## 9. Local Repository
 
-**- Branch management**
+The Local Repository stores your committed changes on your computer.
 
+### Create a commit
 
+```bash
+git commit -m "Add homepage"
+```
 
-**## 3. Types of Version Control**
+### View commit history
 
+```bash
+git log
+```
 
+## 10. Remote Repository
 
-**There are three major types of version control systems.**
+A Remote Repository is a copy of your project stored on another computer or online platform such as GitHub.
 
+### View remote connections
 
+```bash
+git remote -v
+```
 
-**### Local Version Control**
+### Connect a GitHub repository
 
-**Stores version history on the developer's local computer.**
+```bash
+git remote add origin https://github.com/username/repository.git
+```
 
+### Push changes to GitHub
 
+```bash
+git push -u origin main
+```
 
-**### Centralized Version Control**
+`origin` is the commonly used name for the remote repository.
 
-**Stores project history on a central server. Developers connect to that server to access the project.**
+## 11. Git Objects
 
+Git stores project information using four main object types.
 
+### 1. Blob
 
-**Example: SVN.**
+Stores file contents.
 
+### 2. Tree
 
+Stores directory information, including file names and references to other Git objects.
 
-**### Distributed Version Control**
+### 3. Commit
 
-**Every developer can have a complete copy of the repository and its history.**
+Stores information about a project snapshot and its history.
 
+### 4. Tag
 
+An annotated tag stores information about a named Git object, commonly used to mark releases.
 
-**Example: Git.**
+Branches and HEAD are references, not Git objects.
 
+## 12. Git Workflow
 
+A common Git workflow has five steps.
 
-**## 4. Git vs GitHub**
+1. Create or edit files.
+2. Check changes.
+3. Stage changes.
+4. Create a commit.
+5. Push changes to GitHub.
 
+### Example
 
+```bash
+git status
+git add .
+git commit -m "Add login page"
+git push
+```
 
-**### Git**
+## 13. Three States of Git
 
-**Git is a version control system that tracks changes in files and manages project history.**
+Git uses three common states to describe tracked file changes.
 
+### 1. Modified
 
+You changed a tracked file, but haven't staged the changes.
 
-**### GitHub**
+### 2. Staged
 
-**GitHub is an online platform that hosts Git repositories and supports collaboration.**
+You selected the changes using `git add`.
 
+### 3. Committed
 
+You saved the staged changes in the local repository using `git commit`.
 
-**| Git | GitHub |**
+**Note:** New files that Git doesn't track are called untracked files.
 
-**|---|---|**
+## 14. Create Your First Repository
 
-**| Version control system | Repository hosting platform |**
+Follow these steps to create a new Git project.
 
-**| Works locally | Works online |**
+### Step 1 – Create a folder
 
-**| Tracks file changes | Hosts and shares repositories |**
+```bash
+mkdir MyFirstProject
+```
 
-**| Developed by the Git project | Owned by Microsoft |**
+### Step 2 – Open the folder
 
+```bash
+cd MyFirstProject
+```
 
+### Step 3 – Initialize Git
 
-**Other Git hosting platforms include GitLab and Bitbucket.**
+```bash
+git init
+```
 
+### Step 4 – Check status
 
+```bash
+git status
+```
 
-**## 5. Git Architecture**
+Your first Git repository is ready!
 
+## 15. Create Your First Commit
 
+Let's create a file and save it in Git.
 
-**Git manages project changes using three main areas:**
+### Step 1 – Create a file
 
-**1. Working Directory**
+```bash
+echo "Hello Git" > hello.txt
+```
 
-**2. Staging Area**
+### Step 2 – Check status
 
-**3. Local Repository**
+```bash
+git status
+```
 
+### Step 3 – Stage the file
 
+```bash
+git add hello.txt
+```
 
-**A remote repository can also be used to share changes with other developers.**
+### Step 4 – Create a commit
 
+```bash
+git commit -m "Initial commit"
+```
 
+### Step 5 – View commit history
 
-**```text**
+```bash
+git log --oneline
+```
 
-**Working Directory**
+Congratulations! You created your first commit.
 
-&#x20;      **|**
+## 16. Git Configuration
 
-&#x20;      **| git add**
+Git Configuration stores information such as your username and email.
 
-&#x20;      **v**
+### Set username
 
-**Staging Area**
+```bash
+git config --global user.name "Your Name"
+```
 
-&#x20;      **|**
+### Set email
 
-&#x20;      **| git commit**
+```bash
+git config --global user.email "your-email@example.com"
+```
 
-&#x20;      **v**
+### View configuration
 
-**Local Repository**
+```bash
+git config --list
+```
 
-&#x20;      **|**
+### View username
 
-&#x20;      **| git push**
+```bash
+git config user.name
+```
 
-&#x20;      **v**
+## 17. The .git Directory
 
-**Remote Repository**
+When you run `git init`, Git creates a hidden folder called `.git`.
 
-**```**
+It stores important Git information, such as:
 
+- Project history
+- Git objects
+- Branch references
+- Repository configuration
+- Internal metadata
 
+### View hidden files in PowerShell
 
-**## 6. Git Repository**
+```powershell
+Get-ChildItem -Force
+```
 
+**Important:** Do not delete `.git` unless you intentionally want to remove the repository's Git history and metadata.
 
+## 18. The .gitignore File
 
-**A Git repository is a project directory whose history and changes are managed by Git.**
+`.gitignore` tells Git which untracked files and folders to ignore.
 
+For example, in a Node.js project, we usually ignore `node_modules`.
 
+### Example .gitignore
 
-**A repository contains project files and Git metadata.**
+```gitignore
+node_modules/
+.env
+*.log
+dist/
+build/
+.DS_Store
+```
 
+### Meaning
 
+| Pattern         | Purpose                    |
+| --------------- | -------------------------- |
+| `node_modules/` | Ignore dependencies        |
+| `.env`          | Ignore environment files   |
+| `*.log`         | Ignore log files           |
+| `dist/`         | Ignore distribution folder |
+| `build/`        | Ignore build folder        |
 
-**Create a repository:**
+**Important:** `.gitignore` does not automatically stop tracking files already tracked by Git.
 
-**```bash**
+To stop tracking a file but keep it on your computer:
 
-**git init**
+```bash
+git rm --cached filename
+```
 
-**```**
+## 19. Git File Tracking
 
+Git manages files as tracked or untracked.
 
+### Untracked Files
 
-**Check repository status:**
+New files that Git has not started tracking.
 
-**```bash**
+### Tracked Files
 
-**git status**
+Files that Git already knows about.
 
-**```**
+Tracked files can be unchanged, modified or staged.
 
+### Start tracking a file
 
+```bash
+git add filename
+```
 
-**## 7. Working Directory**
+### View tracked files
 
+```bash
+git ls-files
+```
 
+### Check file status
 
-**The working directory is the folder where you create, edit, and delete project files.**
+```bash
+git status
+```
 
+## 20. HEAD and References
 
+### What is HEAD?
 
-**Example:**
+HEAD identifies the commit currently checked out. Usually, it points to the current branch.
 
-**```text**
+### What is a Branch?
 
-**MyProject/**
+A branch is a movable reference to a commit.
 
-&#x20;   **index.html**
+### View branches
 
-&#x20;   **style.css**
+```bash
+git branch
+```
 
-&#x20;   **script.js**
+### Create a branch
 
-**```**
+```bash
+git branch feature-login
+```
 
+### Switch to a branch
 
+```bash
+git switch feature-login
+```
 
-**When you modify a tracked file, Git detects that it has changed.**
+### View latest commit
 
+```bash
+git log -1 --oneline
+```
 
+### View HEAD reference
 
-**Check changes:**
+```bash
+git symbolic-ref HEAD
+```
 
-**```bash**
+### What is Detached HEAD?
 
-**git status**
+Detached HEAD means you have checked out a specific commit instead of working on a branch.
 
-**```**
+---
 
+## 21. Practice Exercises
 
+### Beginner Level
 
-**## 8. Staging Area**
+1. Install Git.
+2. Check the Git version.
+3. Create a folder named `GitPractice`.
+4. Initialize a repository.
+5. Create an `index.html` file.
+6. Stage the file.
+7. Create your first commit.
 
+### Intermediate Level
 
+1. Configure your Git username and email.
+2. Create a `.gitignore` file.
+3. Add three files and stage only two.
+4. View commit history.
+5. Create and switch to a branch.
+6. Connect a local repository to GitHub.
 
-**The staging area is the intermediate area where you select changes for the next commit.**
+### Advanced Level
 
+1. Explore the `.git` directory.
+2. Learn about Git objects.
+3. Understand HEAD and branch references.
+4. Create multiple commits.
+5. Push your branch to GitHub.
 
+---
 
-**Add one file:**
+## 22. Interview Questions
 
-**```bash**
+**1. What is Git?**
 
-**git add index.html**
+Git is a distributed version control system used to track changes in files.
 
-**```**
+**2. What is a repository?**
 
+A repository is a project managed by Git.
 
+**3. What is GitHub?**
 
-**Add all changes in the current directory:**
+GitHub is an online platform used to host Git repositories.
 
-**```bash**
+**4. What is the staging area?**
 
-**git add .**
+It is the place where we prepare changes before committing.
 
-**```**
+**5. What is a commit?**
 
+A commit saves staged changes in the local repository.
 
+**6. What is a remote repository?**
 
-**Check staged changes:**
+It is a repository stored outside the local computer, often on GitHub.
 
-**```bash**
+**7. What is the .git directory?**
 
-**git status**
+It stores Git metadata, objects and repository history.
 
-**```**
+**8. What is .gitignore?**
 
+It tells Git which untracked files and folders to ignore.
 
+**9. What is HEAD?**
 
-**## 9. Local Repository**
+HEAD identifies the currently checked-out commit.
 
+**10. What is the difference between git add and git commit?**
 
+`git add` stages changes, while `git commit` saves staged changes in the local repository.
 
-**The local repository stores committed project snapshots and their history on your computer.**
+---
 
+## Conclusion
 
+Git helps developers track code changes, manage project history and collaborate with others.
 
-**Create a commit:**
+Practice Git commands regularly to become comfortable with version control.
 
-**```bash**
+### Recommended Learning Path
 
-**git commit -m "Add homepage"**
-
-**```**
-
-
-
-**View commit history:**
-
-**```bash**
-
-**git log**
-
-**```**
-
-
-
-**## 10. Remote Repository**
-
-
-
-**A remote repository is a version of your repository hosted on another computer or online platform such as GitHub.**
-
-
-
-**View remote connections:**
-
-**```bash**
-
-**git remote -v**
-
-**```**
-
-
-
-**Add a remote:**
-
-**```bash**
-
-**git remote add origin https://github.com/username/repository.git**
-
-**```**
-
-
-
-**Push your branch:**
-
-**```bash**
-
-**git push -u origin main**
-
-**```**
-
-
-
-**The name `origin` is a commonly used default name for a remote connection.**
-
-
-
-**## 11. Git Objects**
-
-
-
-**Git stores repository data using four main object types.**
-
-
-
-**### Blob**
-
-**Stores the contents of a file.**
-
-
-
-**### Tree**
-
-**Stores directory information, including file names and references to blobs or other trees.**
-
-
-
-**### Commit**
-
-**Stores information about a project snapshot, its parent commit, author, message, and related tree.**
-
-
-
-**### Annotated Tag**
-
-**Stores a named reference to a particular Git object, along with tag metadata.**
-
-
-
-**Git also uses references such as branches and HEAD to identify commits. References are not objects.**
-
-
-
-**## 12. Git Workflow**
-
-
-
-**A common Git workflow is:**
-
-**1. Create or modify project files.**
-
-**2. Check changes using `git status`.**
-
-**3. Stage selected changes using `git add`.**
-
-**4. Create a commit using `git commit`.**
-
-**5. Push commits to GitHub using `git push`.**
-
-
-
-**Example:**
-
-**```bash**
-
-**git status**
-
-**git add .**
-
-**git commit -m "Add login page"**
-
-**git push**
-
-**```**
-
-
-
-**## 13. Three States of Git**
-
-
-
-**Git commonly describes file changes using three states.**
-
-
-
-**### Modified**
-
-**A tracked file has been changed but the changes have not been staged.**
-
-
-
-**### Staged**
-
-**Changes have been selected for the next commit using `git add`.**
-
-
-
-**### Committed**
-
-**Changes have been saved in the local repository through a commit.**
-
-
-
-**An untracked file is a new file Git has not started tracking yet.**
-
-
-
-**## 14. Creating Your First Git Repository**
-
-
-
-**Create a project folder:**
-
-**```bash**
-
-**mkdir MyFirstProject**
-
-**```**
-
-
-
-**Enter the folder:**
-
-**```bash**
-
-**cd MyFirstProject**
-
-**```**
-
-
-
-**Initialize Git:**
-
-**```bash**
-
-**git init**
-
-**```**
-
-
-
-**Check status:**
-
-**```bash**
-
-**git status**
-
-**```**
-
-
-
-**Git has now initialized a repository inside your project.**
-
-
-
-**## 15. Creating Your First Commit**
-
-
-
-**Create a file:**
-
-**```bash**
-
-**echo "Hello Git" > hello.txt**
-
-**```**
-
-
-
-**Check status:**
-
-**```bash**
-
-**git status**
-
-**```**
-
-
-
-**Stage the file:**
-
-**```bash**
-
-**git add hello.txt**
-
-**```**
-
-
-
-**Create the first commit:**
-
-**```bash**
-
-**git commit -m "Initial commit"**
-
-**```**
-
-
-
-**View the commit:**
-
-**```bash**
-
-**git log --oneline**
-
-**```**
-
-
-
-**## 16. Git Configuration**
-
-
-
-**Git configuration controls settings such as your username and email address.**
-
-
-
-**Set your global username:**
-
-**```bash**
-
-**git config --global user.name "Your Name"**
-
-**```**
-
-
-
-**Set your global email:**
-
-**```bash**
-
-**git config --global user.email "your-email@example.com"**
-
-**```**
-
-
-
-**View configuration:**
-
-**```bash**
-
-**git config --list**
-
-**```**
-
-
-
-**Show where configuration values are stored:**
-
-**```bash**
-
-**git config --list --show-origin**
-
-**```**
-
-
-
-**View a specific setting:**
-
-**```bash**
-
-**git config user.name**
-
-**```**
-
-
-
-**## 17. The .git Directory**
-
-
-
-**When you run `git init`, Git creates a hidden `.git` directory.**
-
-
-
-**It stores important repository information, including:**
-
-**- Object database**
-
-**- References**
-
-**- Configuration**
-
-**- Repository metadata**
-
-**- Logs and other internal information**
-
-
-
-**List hidden files on Linux or macOS:**
-
-**```bash**
-
-**ls -la**
-
-**```**
-
-
-
-**List hidden items in PowerShell:**
-
-**```powershell**
-
-**Get-ChildItem -Force**
-
-**```**
-
-
-
-**Do not delete the `.git` directory unless you intentionally want to remove the repository's Git metadata.**
-
-
-
-**## 18. The .gitignore File**
-
-
-
-**The `.gitignore` file tells Git which untracked files and directories to ignore.**
-
-
-
-**Create a file named `.gitignore` in your project root.**
-
-
-
-**Example:**
-
-**```gitignore**
-
-**node\_modules/**
-
-**.env**
-
-**\*.log**
-
-**dist/**
-
-**build/**
-
-**.DS\_Store**
-
-**```**
-
-
-
-**Meaning:**
-
-**- `node\_modules/` ignores the Node.js dependency folder.**
-
-**- `.env` ignores environment configuration files.**
-
-**- `\*.log` ignores files ending in `.log`.**
-
-**- `dist/` ignores the distribution folder.**
-
-
-
-**Important: `.gitignore` does not automatically stop tracking files that Git already tracks.**
-
-
-
-**To stop tracking a file while keeping it locally:**
-
-**```bash**
-
-**git rm --cached filename**
-
-**```**
-
-
-
-**## 19. Git File Tracking**
-
-
-
-**Git tracks files through different stages.**
-
-
-
-**### Untracked**
-
-**A new file that Git has not started tracking.**
-
-
-
-**### Tracked**
-
-**A file Git already knows about. It can be unchanged, modified, or staged.**
-
-
-
-**Start tracking a new file:**
-
-**```bash**
-
-**git add filename**
-
-**```**
-
-
-
-**Check tracked files:**
-
-**```bash**
-
-**git ls-files**
-
-**```**
-
-
-
-**Check the status of all files:**
-
-**```bash**
-
-**git status**
-
-**```**
-
-
-
-**## 20. HEAD and References**
-
-
-
-**### HEAD**
-
-**HEAD identifies the currently checked-out commit. Usually, it points symbolically to the current branch.**
-
-
-
-**### Branch**
-
-**A branch is a movable reference to a commit.**
-
-
-
-**Example:**
-
-**```bash**
-
-**git branch**
-
-**```**
-
-
-
-**Create a branch:**
-
-**```bash**
-
-**git branch feature-login**
-
-**```**
-
-
-
-**Switch branches:**
-
-**```bash**
-
-**git switch feature-login**
-
-**```**
-
-
-
-**View the current commit:**
-
-**```bash**
-
-**git log -1 --oneline**
-
-**```**
-
-
-
-**View HEAD information:**
-
-**```bash**
-
-**git symbolic-ref HEAD**
-
-**```**
-
-
-
-**A detached HEAD state occurs when you check out a commit directly instead of working on a branch.**
-
-
-
-**---**
-
-
-
-**## 21. Practice Exercises**
-
-
-
-**### Beginner Level**
-
-**1. Install Git and check its version.**
-
-**2. Create a folder named `GitPractice`.**
-
-**3. Initialize it using `git init`.**
-
-**4. Create a file named `index.html`.**
-
-**5. Check the repository status.**
-
-**6. Stage the file using `git add`.**
-
-**7. Create your first commit.**
-
-
-
-**### Intermediate Level**
-
-**1. Configure your Git username and email.**
-
-**2. Create a `.gitignore` file.**
-
-**3. Add three files and stage only two.**
-
-**4. View commit history.**
-
-**5. Create a branch and switch to it.**
-
-**6. Connect a local repository to GitHub.**
-
-
-
-**### Advanced Level**
-
-**1. Explore the `.git` directory.**
-
-**2. Inspect Git objects using Git commands.**
-
-**3. Understand the difference between HEAD and a branch reference.**
-
-**4. Create multiple commits and inspect their history.**
-
-**5. Push your local branch to a remote repository.**
-
-
-
-**---**
-
-
-
-**## 22. Interview Questions**
-
-
-
-**### 1. What is Git?**
-
-**Git is a free, open-source, distributed version control system.**
-
-
-
-**### 2. What is a repository?**
-
-**A repository is a project whose files and history are managed by Git.**
-
-
-
-**### 3. What is the difference between Git and GitHub?**
-
-**Git manages version history. GitHub hosts Git repositories online and provides collaboration features.**
-
-
-
-**### 4. What is the staging area?**
-
-**It is the intermediate area where changes are selected before committing.**
-
-
-
-**### 5. What is a commit?**
-
-**A commit records a snapshot of staged changes in the local repository.**
-
-
-
-**### 6. What is a remote repository?**
-
-**A repository hosted outside your local working environment, often on GitHub.**
-
-
-
-**### 7. What is .git?**
-
-**It is the hidden directory containing Git repository metadata and internal data.**
-
-
-
-**### 8. What is .gitignore?**
-
-**It specifies untracked files and directories that Git should ignore.**
-
-
-
-**### 9. What is HEAD?**
-
-**HEAD identifies the currently checked-out commit, usually through the current branch.**
-
-
-
-**### 10. What is the difference between git add and git commit?**
-
-**`git add` stages changes. `git commit` records staged changes in the local repository.**
-
-
-
-**---**
-
-
-
-**## Conclusion**
-
-
-
-**Git is an essential tool for modern software development. Learn its fundamentals, practice commands regularly, and use GitHub to maintain and share your programming projects.**
-
-
-
-**Recommended learning order: Git Basics → Git Commands → Branching → Merging → GitHub → Advanced Git.**
-
+Git Basics → Git Commands → Branching → Merging → GitHub → Advanced Git.
