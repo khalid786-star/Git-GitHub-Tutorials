@@ -1,27 +1,27 @@
-﻿# git-init
+﻿# Git Init
 
-## Introduction
+## Purpose
 
-Git Init initializes a new Git repository in a directory.
+Initialize a new Git repository in the current directory.
 
 ## Syntax
 
-```
-git init git init project-name git init --initial-branch=main
+```bash
+git init
+git init <directory-name>
+git init --bare
 ```
 
 ## Examples
 
+```bash
+git init
+git init my-project
+git init --bare my-repository.git
 ```
-mkdir MyProject cd MyProject git init git status git rev-parse --is-inside-work-tree
-```
 
-## Practice Exercise
+## Steps
 
-Create a new project folder, initialize Git and verify that the repository was created.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.
+1. Open your project directory in the terminal.
+2. Run `git init`.
+3. Verify the repository using `git status`.

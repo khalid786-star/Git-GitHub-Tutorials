@@ -1,27 +1,23 @@
-﻿# git-config
+﻿# Git Config
 
-## Introduction
+## Purpose
 
-Git Config manages Git settings such as username, email, editor and default branch.
+Configure Git settings such as username, email address, and default preferences.
 
 ## Syntax
 
-```
-git config --global user.name "Your Name" git config --global user.email "you@example.com" git config --list
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list
+git config --global --edit
 ```
 
 ## Examples
 
+```bash
+git config --global user.name "Khalid"
+git config --global user.email "khalid@example.com"
+git config --list
+git config --global --edit
 ```
-git config --global user.name "Khalid" git config --global user.email "your-email@example.com" git config --global init.defaultBranch main git config --list --show-origin
-```
-
-## Practice Exercise
-
-Configure your Git username and email, then verify them. Use the email associated with your GitHub account if appropriate.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

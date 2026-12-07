@@ -1,27 +1,19 @@
-﻿# git-version
+﻿# Git Version
 
-## Introduction
+## Purpose
 
-Git Version displays the installed Git version.
+Display the installed Git version.
 
 ## Syntax
 
-```
+```bash
 git --version
+git version
 ```
 
 ## Examples
 
+```bash
+git --version
+git version
 ```
-git --version git version
-```
-
-## Practice Exercise
-
-Run git --version and record your installed Git version.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

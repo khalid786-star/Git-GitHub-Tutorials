@@ -1,27 +1,29 @@
-﻿# git-commit
+﻿# Git Commit
 
-## Introduction
+## Purpose
 
-Git Commit saves staged changes as a new commit in repository history.
+Save staged changes as a new commit in the local Git repository.
 
 ## Syntax
 
-```
-git commit -m "message" git commit git commit --amend
+```bash
+git commit -m "message"
+git commit
+git commit --amend
+git commit --amend -m "new message"
 ```
 
 ## Examples
 
+```bash
+git commit -m "Add login page"
+git commit
+git commit --amend
+git commit --amend -m "Update login page"
 ```
-git commit -m "Add HTML Basics" git commit -m "Learn Git Commands" git commit --amend git commit --amend -m "Update README"
-```
 
-## Practice Exercise
+## Steps
 
-Create a file, stage it, commit it and inspect the commit using git log.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.
+1. Stage your changes using `git add`.
+2. Create a commit using `git commit -m`.
+3. Verify the commit using `git log`.

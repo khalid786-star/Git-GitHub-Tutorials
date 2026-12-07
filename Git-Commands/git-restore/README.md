@@ -1,27 +1,23 @@
-﻿# git-restore
+﻿# Git Restore
 
-## Introduction
+## Purpose
 
-Git Restore restores working-tree files or removes files from the staging area.
+Restore working directory files or remove files from the staging area.
 
 ## Syntax
 
-```
-git restore filename git restore --staged filename
+```bash
+git restore <filename>
+git restore .
+git restore --staged <filename>
+git restore --source=<commit-id> <filename>
 ```
 
 ## Examples
 
+```bash
+git restore index.html
+git restore .
+git restore --staged index.html
+git restore --source=HEAD~1 index.html
 ```
-git restore index.html git restore --staged index.html git restore --source=HEAD~1 filename
-```
-
-## Practice Exercise
-
-Modify a tracked file, restore its working-tree version and practise unstaging a file. Remember that restoring can discard changes.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

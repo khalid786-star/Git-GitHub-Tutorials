@@ -1,27 +1,23 @@
-﻿# git-branch
+﻿# Git Branch
 
-## Introduction
+## Purpose
 
-Git Branch lists, creates and deletes branches.
+Manage branches in a Git repository.
 
 ## Syntax
 
-```
-git branch git branch branch-name git branch -d branch-name
+```bash
+git branch
+git branch <branch-name>
+git branch -a
+git branch -d <branch-name>
 ```
 
 ## Examples
 
+```bash
+git branch
+git branch feature-login
+git branch -a
+git branch -d feature-login
 ```
-git branch git branch feature-login git branch -a git branch -r git branch -d feature-login
-```
-
-## Practice Exercise
-
-Create two branches, list them and delete an unused branch.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

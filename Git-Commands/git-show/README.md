@@ -1,27 +1,23 @@
-﻿# git-show
+﻿# Git Show
 
-## Introduction
+## Purpose
 
-Git Show displays information about objects such as commits, including their metadata and changes.
+Display information about commits, including commit messages and file changes.
 
 ## Syntax
 
-```
-git show git show commit-id git show --stat
+```bash
+git show
+git show <commit-id>
+git show --stat <commit-id>
+git show <commit-id>:<filename>
 ```
 
 ## Examples
 
+```bash
+git show
+git show abc123
+git show --stat abc123
+git show HEAD:README.md
 ```
-git show git show HEAD git show HEAD~1 git show --stat git show commit-id -- README.md
-```
-
-## Practice Exercise
-
-Inspect the latest commit and identify its author, message and changed files.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

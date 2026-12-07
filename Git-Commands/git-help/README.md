@@ -1,27 +1,23 @@
-﻿# git-help
+﻿# Git Help
 
-## Introduction
+## Purpose
 
-Git Help displays documentation for Git commands and topics.
+Display documentation and help information about Git commands.
 
 ## Syntax
 
-```
-git help git help command git command -h
+```bash
+git help
+git help <command>
+git <command> --help
+git help -a
 ```
 
 ## Examples
 
+```bash
+git help
+git help commit
+git add --help
+git help -a
 ```
-git help git help commit git help branch git help remote git commit -h
-```
-
-## Practice Exercise
-
-Open help for git branch, git commit and git remote. Identify their important options.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

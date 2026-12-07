@@ -1,27 +1,21 @@
-﻿# git-rm
+﻿# Git Rm
 
-## Introduction
+## Purpose
 
-Git Rm removes files from Git tracking and can also remove them from the working directory.
+Remove files from the working directory and Git tracking.
 
 ## Syntax
 
-```
-git rm filename git rm --cached filename
+```bash
+git rm <filename>
+git rm --cached <filename>
+git rm -r <directory>
 ```
 
 ## Examples
 
+```bash
+git rm old-file.txt
+git rm --cached config.txt
+git rm -r old-folder
 ```
-git rm old-file.txt git rm --cached config.txt git status git commit -m "Remove unwanted file"
-```
-
-## Practice Exercise
-
-Create and commit a test file, remove it using git rm and inspect the staged deletion. Practise --cached separately.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

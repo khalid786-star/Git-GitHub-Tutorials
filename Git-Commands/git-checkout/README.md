@@ -1,27 +1,23 @@
-﻿# git-checkout
+﻿# Git Checkout
 
-## Introduction
+## Purpose
 
-Git Checkout switches branches and can restore files. Modern Git also provides git switch and git restore.
+Switch between branches or restore files from a previous version.
 
 ## Syntax
 
-```
-git checkout branch-name git checkout -b new-branch git checkout -- filename
+```bash
+git checkout <branch-name>
+git checkout -b <new-branch>
+git checkout -- <filename>
+git checkout <commit-id> -- <filename>
 ```
 
 ## Examples
 
+```bash
+git checkout main
+git checkout -b feature-login
+git checkout -- index.html
+git checkout abc123 -- index.html
 ```
-git checkout main git checkout -b feature-login git checkout -- index.html git checkout commit-id
-```
-
-## Practice Exercise
-
-Create a branch, switch between branches and practise restoring a file. Understand that checkout can discard uncommitted file changes.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

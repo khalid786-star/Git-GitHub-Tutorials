@@ -1,27 +1,28 @@
-﻿# git-merge
+﻿# Git Merge
 
-## Introduction
+## Purpose
 
-Git Merge combines changes from another branch into the current branch.
+Combine changes from one branch into the current branch.
 
 ## Syntax
 
-```
-git merge branch-name git merge --abort
+```bash
+git merge <branch-name>
+git merge --no-ff <branch-name>
+git merge --abort
 ```
 
 ## Examples
 
+```bash
+git merge feature-login
+git merge --no-ff feature-login
+git merge --abort
 ```
-git switch main git merge feature-login git log --oneline --graph --all git merge --abort
-```
 
-## Practice Exercise
+## Steps
 
-Create a feature branch, make a commit, switch to main and merge the feature branch. Practise resolving a merge conflict.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.
+1. Switch to the branch that should receive the changes.
+2. Run `git merge <branch-name>`.
+3. Resolve conflicts if they occur.
+4. Complete the merge if required.

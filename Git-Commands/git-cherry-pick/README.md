@@ -1,27 +1,23 @@
-﻿# git-cherry-pick
+﻿# Git Cherry-Pick
 
-## Introduction
+## Purpose
 
-Git Cherry-Pick applies the changes introduced by a specific commit onto the current branch.
+Apply the changes introduced by a specific commit to the current branch.
 
 ## Syntax
 
-```
-git cherry-pick commit-id git cherry-pick --continue git cherry-pick --abort
+```bash
+git cherry-pick <commit-id>
+git cherry-pick <commit-id-1> <commit-id-2>
+git cherry-pick --continue
+git cherry-pick --abort
 ```
 
 ## Examples
 
+```bash
+git cherry-pick abc123
+git cherry-pick abc123 def456
+git cherry-pick --continue
+git cherry-pick --abort
 ```
-git log --oneline git cherry-pick abc1234 git cherry-pick --continue git cherry-pick --abort
-```
-
-## Practice Exercise
-
-Create two branches, make a commit on one branch and apply that commit to another using its actual commit ID.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.

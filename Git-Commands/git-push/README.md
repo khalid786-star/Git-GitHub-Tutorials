@@ -1,27 +1,23 @@
-﻿# git-push
+﻿# Git Push
 
-## Introduction
+## Purpose
 
-Git Push uploads local commits to a remote repository.
+Upload local commits to a remote repository.
 
 ## Syntax
 
-```
-git push git push remote-name branch-name git push -u origin branch-name
+```bash
+git push
+git push <remote> <branch>
+git push -u <remote> <branch>
+git push --tags
 ```
 
 ## Examples
 
+```bash
+git push
+git push origin main
+git push -u origin feature-login
+git push --tags
 ```
-git remote -v git push origin main git push -u origin feature-login git push
-```
-
-## Practice Exercise
-
-Create a local commit and push it to your GitHub repository. Verify the files on GitHub.
-
-## Notes
-
-- Understand the command before executing it.
-- Check Git status before making changes.
-- Be careful with commands that modify or discard changes.
