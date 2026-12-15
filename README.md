@@ -1,28 +1,43 @@
 ﻿# Git & GitHub Tutorials
 
-Practical notes, command references, and beginner exercises for learning Git and GitHub workflows step by step.
+Step-by-step Git command references and GitHub workflow notes organized by topic.
 
-## Topics in This Repository
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
 
-Each folder contains Markdown notes and `.txt` command examples for a specific part of the workflow:
+## Languages & Formats
 
-- `Git-Basics/` — Initializing repositories, `git config`, and working tree states
-- `Staging-and-Committing/` — Staging changes (`git add`) and writing commits (`git commit`)
-- `Working-with-Files/` — Tracking, renaming (`git mv`), and removing (`git rm`) files
-- `Git-Diff/` & `Git-Log-and-History/` — Comparing changes and inspecting commit logs
-- `Git-Branching/` & `Git-Merging/` — Creating, switching, renaming, deleting, and merging branches
-- `Git-Undo-and-Recovery/` — Resetting staging changes and safely undoing commits
-- `Git-Ignore-and-Documentation/` — Writing `.gitignore` rules and project `README.md` files
-- `GitHub-Repository/`, `GitHub-Branch-Management/`, & `GitHub-Push-and-Pull/` — Working with remotes, `push`, `pull`, and `fetch`
+- Git CLI commands (`.txt`)
+- Markdown notes (`.md`)
 
-## How to Use
+## Topics & Subtopics
 
-Browse the Markdown notes directly on GitHub or clone this repository locally to practice the commands inside a scratch Git folder:
+**Git Fundamentals**
+- Git Basics (`Git-Basics/`)
+- Git Commands (`Git-Commands/` — 24 core command references)
+- Working with Files (`Working-with-Files/`)
+- Staging and Committing (`Staging-and-Committing/`)
 
-```bash
-git clone https://github.com/khalid786-star/Git-GitHub-Tutorials.git
-```
+**History, Diff & Branching**
+- Git Diff (`Git-Diff/`)
+- Git Log and History (`Git-Log-and-History/`)
+- Git Branching (`Git-Branching/`)
+- Git Merging (`Git-Merging/`)
+- Git Undo and Recovery (`Git-Undo-and-Recovery/`)
 
-## Author
+**GitHub Workflows & Documentation**
+- GitHub Repository (`GitHub-Repository/`)
+- GitHub Branch Management (`GitHub-Branch-Management/`)
+- GitHub Push and Pull (`GitHub-Push-and-Pull/`)
+- Git Ignore and Documentation (`Git-Ignore-and-Documentation/`)
 
-Reddy Shaikh Mohammad Khalid — [github.com/khalid786-star](https://github.com/khalid786-star)
+## How to Run
+
+1. Clone or download the repository.
+2. Open any topic folder directly on GitHub or in a text editor to read the Markdown guides and `.txt` command examples.
+3. Practice the commands inside a separate test directory with `git` installed.
+
+---
+
+Author: Reddy Shaikh Mohammad Khalid ([github.com/khalid786-star](https://github.com/khalid786-star))
